@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXUS ARENA 電競遊戲宇宙，探索遊戲、挑戰賽事、加入玩家社群。">
+<title>NEXUS ARENA｜進入下一個遊戲世界</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+<style>
+:root{
+  --bg:#080B18;
+  --bg-2:#0D1226;
+  --panel:#121A32;
+  --panel-2:#182342;
+  --purple:#8B5CF6;
+  --purple-bright:#A78BFA;
+  --cyan:#00E5FF;
+  --pink:#F72585;
+  --text:#F4F7FF;
+  --muted:#A5B0CC;
+  --line:rgba(151,170,255,.18);
+  --glow-purple:0 0 24px rgba(139,92,246,.45);
+  --glow-cyan:0 0 24px rgba(0,229,255,.38);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Noto Sans TC",sans-serif;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;
+  background:
+    radial-gradient(circle at 12% 15%,rgba(139,92,246,.17),transparent 28%),
+    radial-gradient(circle at 88% 35%,rgba(0,229,255,.10),transparent 28%),
+    linear-gradient(135deg,#080B18 0%,#0B1021 52%,#090C1B 100%);
+}
+a{text-decoration:none}
+.section-space{padding:105px 0;position:relative}
+.section-kicker{
+  color:var(--cyan);font-family:Orbitron,sans-serif;letter-spacing:4px;
+  font-size:.75rem;font-weight:700;text-transform:uppercase
+}
+.section-title{font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.2}
+.section-title span{color:var(--cyan);text-shadow:var(--glow-cyan)}
+.section-desc{color:var(--muted);max-width:650px;line-height:1.9}
+.orbitron{font-family:Orbitron,sans-serif}
+.text-cyan{color:var(--cyan)!important}
+.text-purple{color:var(--purple-bright)!important}
+.text-pink{color:var(--pink)!important}
+
+/* Ambient effects */
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.cursor-glow{
+  position:fixed;width:280px;height:280px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(0,229,255,.075),transparent 68%);
+  transform:translate(-50%,-50%);z-index:0;mix-blend-mode:screen
+}
+.scanlines{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.055;
+  background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(255,255,255,.15) 4px)}
+.neon-line{height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),transparent);opacity:.65}
+.float-orb{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none;animation:orbFloat 8s ease-in-out infinite}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.08)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 12px rgba(0,229,255,.2)}50%{box-shadow:0 0 32px rgba(0,229,255,.65)}}
+@keyframes gradientFlow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes scan{0%{top:-20%}100%{top:120%}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes glitch{0%,92%,100%{transform:translate(0)}93%{transform:translate(2px,-1px)}95%{transform:translate(-2px,1px)}97%{transform:translate(1px,1px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.35}}
+
+/* Top bar and navigation */
+.top-strip{height:34px;background:#060814;border-bottom:1px solid var(--line);font-size:.72rem;color:#9AA8C9}
+.top-strip .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#36F5A5;margin-right:8px;box-shadow:0 0 10px #36F5A5;animation:blink 1.4s infinite}
+.main-nav{
+  background:rgba(8,11,24,.84);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);min-height:76px;z-index:1000;
+  transition:.3s
+}
+.main-nav.scrolled{background:rgba(8,11,24,.97);box-shadow:0 10px 35px rgba(0,0,0,.3)}
+.navbar-brand{font-family:Orbitron,sans-serif;font-weight:900;letter-spacing:1px;color:#fff!important;font-size:1.3rem}
+.brand-mark{
+  display:inline-grid;place-items:center;width:35px;height:35px;margin-right:8px;
+  color:#08101d;background:linear-gradient(135deg,var(--cyan),var(--purple));
+  clip-path:polygon(25% 0,100% 0,75% 100%,0 100%);font-size:1rem
+}
+.nav-link{color:#C7D0E8!important;font-size:.88rem;font-weight:700;padding:13px 14px!important;transition:.25s}
+.nav-link:hover,.nav-link.active{color:var(--cyan)!important;text-shadow:var(--glow-cyan)}
+.btn-neon,.btn-outline-neon{
+  border-radius:4px;padding:11px 20px;font-weight:800;font-size:.84rem;
+  letter-spacing:.5px;transition:.25s;position:relative;overflow:hidden
+}
+.btn-neon{border:1px solid var(--cyan);color:#06111D;background:var(--cyan);box-shadow:var(--glow-cyan)}
+.btn-neon:hover{color:#06111D;transform:translateY(-3px);box-shadow:0 0 32px rgba(0,229,255,.65)}
+.btn-outline-neon{border:1px solid rgba(0,229,255,.65);color:var(--cyan);background:rgba(0,229,255,.04)}
+.btn-outline-neon:hover{background:var(--cyan);color:#06111D;transform:translateY(-3px)}
+.navbar-toggler{border-color:var(--line)}
+.navbar-toggler:focus{box-shadow:0 0 0 .2rem rgba(0,229,255,.2)}
+
+/* Hero carousel */
+.hero{position:relative;min-height:720px;display:flex;align-items:center;overflow:hidden}
+.hero .carousel,.hero .carousel-inner,.hero .carousel-item{min-height:720px;height:calc(100vh - 110px)}
+.hero .carousel-item{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 75% 45%,rgba(139,92,246,.28),transparent 35%),
+    radial-gradient(ellipse at 82% 80%,rgba(0,229,255,.12),transparent 32%),
+    linear-gradient(115deg,#090D1D 5%,#111632 58%,#0A1021 100%);
+}
+.hero .carousel-item::before{
+  content:"";position:absolute;inset:0;opacity:.2;
+  background-image:linear-gradient(rgba(0,229,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.16) 1px,transparent 1px);
+  background-size:55px 55px;transform:perspective(500px) rotateX(58deg) scale(1.7);transform-origin:bottom;
+  mask-image:linear-gradient(to top,black,transparent 75%)
+}
+.hero .carousel-item::after{
+  content:"";position:absolute;top:-20%;left:0;width:100%;height:15%;
+  background:linear-gradient(transparent,rgba(0,229,255,.08),transparent);
+  animation:scan 7s linear infinite;pointer-events:none
+}
+.hero-content{position:relative;z-index:3;padding:110px 0 90px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;padding:8px 14px;
+  border:1px solid rgba(0,229,255,.35);background:rgba(0,229,255,.07);
+  color:var(--cyan);font-family:Orbitron,sans-serif;font-size:.72rem;letter-spacing:2px
+}
+.hero-title{font-size:clamp(3rem,7vw,6.3rem);font-weight:900;line-height:1.04;letter-spacing:-2px;margin:25px 0}
+.hero-title .gradient{
+  background:linear-gradient(90deg,#fff,var(--cyan),#B69BFF,var(--pink));
+  background-size:200% auto;color:transparent;background-clip:text;
+  -webkit-background-clip:text;animation:gradientFlow 5s linear infinite
+}
+.hero-copy{max-width:590px;color:#B5C0DD;line-height:1.9;font-size:1rem}
+.hero-visual{position:relative;min-height:480px;display:grid;place-items:center}
+.portal{
+  width:min(430px,75vw);aspect-ratio:1;border-radius:50%;position:relative;
+  border:1px solid rgba(0,229,255,.35);
+  background:radial-gradient(circle,rgba(139,92,246,.28),rgba(0,229,255,.08) 42%,transparent 68%);
+  box-shadow:inset 0 0 60px rgba(139,92,246,.2),0 0 70px rgba(0,229,255,.13);
+  animation:floatY 6s ease-in-out infinite
+}
+.portal::before,.portal::after{content:"";position:absolute;inset:8%;border-radius:50%;border:2px dashed rgba(0,229,255,.5);animation:spin 35s linear infinite}
+.portal::after{inset:18%;border:1px solid rgba(247,37,133,.55);animation-direction:reverse;animation-duration:22s}
+.portal-core{
+  position:absolute;inset:27%;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(139,92,246,.85),rgba(0,229,255,.24));
+  box-shadow:0 0 55px rgba(139,92,246,.55),inset 0 0 35px rgba(255,255,255,.2);
+  color:white;font-size:clamp(4rem,9vw,7rem);text-shadow:0 0 25px var(--cyan)
+}
+.portal-label{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);font:700 .7rem Orbitron;letter-spacing:4px;color:var(--cyan);white-space:nowrap}
+.hero-stat{
+  position:absolute;padding:13px 17px;background:rgba(11,17,39,.85);
+  border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:var(--glow-purple)
+}
+.hero-stat strong{display:block;font:800 1.15rem Orbitron;color:var(--cyan)}
+.hero-stat small{color:#AAB6D4;font-size:.68rem;letter-spacing:1px}
+.stat-one{top:14%;right:-2%}.stat-two{bottom:16%;left:-4%}
+.carousel-indicators [data-bs-target]{width:28px;height:4px;border:0;background:var(--cyan);opacity:.4}
+.carousel-indicators .active{opacity:1;box-shadow:var(--glow-cyan)}
+.hero .carousel-control-prev,.hero .carousel-control-next{width:7%;z-index:4}
+
+/* Ticker and stats */
+.ticker{background:rgba(0,229,255,.06);border-top:1px solid rgba(0,229,255,.2);border-bottom:1px solid rgba(0,229,255,.2);overflow:hidden}
+.ticker-track{display:flex;width:max-content;animation:ticker 32s linear infinite;padding:14px 0;gap:48px}
+.ticker-track span{font:700 .72rem Orbitron;letter-spacing:2px;color:#9BAACB;white-space:nowrap}
+.ticker-track b{color:var(--cyan);margin-right:12px}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.stats-band{background:linear-gradient(90deg,rgba(139,92,246,.1),rgba(0,229,255,.06),rgba(247,37,133,.08));border-bottom:1px solid var(--line)}
+.stat-box{padding:28px 10px;text-align:center;border-right:1px solid var(--line)}
+.stat-box:last-child{border:0}
+.stat-number{font:800 clamp(1.8rem,4vw,2.6rem) Orbitron;color:var(--cyan);text-shadow:var(--glow-cyan)}
+.stat-label{color:var(--muted);font-size:.78rem;margin-top:8px;letter-spacing:1px}
+
+/* Cards */
+.game-card{
+  height:100%;position:relative;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(145deg,rgba(24,35,66,.92),rgba(12,17,36,.96));
+  transition:transform .35s,border-color .35s,box-shadow .35s;transform-style:preserve-3d
+}
+.game-card:hover{transform:translateY(-12px) rotateX(2deg);border-color:rgba(0,229,255,.7);box-shadow:0 18px 45px rgba(0,0,0,.35),0 0 28px rgba(0,229,255,.13)}
+.game-art{height:220px;position:relative;overflow:hidden;display:grid;place-items:center}
+.game-art::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.08),rgba(0,0,0,.6))}
+.game-art i{position:relative;z-index:1;font-size:5rem;color:white;text-shadow:0 0 28px currentColor;transition:.4s}
+.game-card:hover .game-art i{transform:scale(1.18) rotate(-8deg)}
+.art-cyber{background:radial-gradient(circle at 50% 30%,#6538A8,#19163C 55%,#080B18)}
+.art-fantasy{background:radial-gradient(circle at 50% 30%,#A45A6B,#3B193C 55%,#0B1020)}
+.art-racing{background:radial-gradient(circle at 50% 30%,#147B9C,#102A55 55%,#080B18)}
+.art-space{background:radial-gradient(circle at 50% 30%,#3F5DA8,#18163F 55%,#080B18)}
+.art-survival{background:radial-gradient(circle at 50% 30%,#4C8B65,#183C3C 55%,#080B18)}
+.art-fps{background:radial-gradient(circle at 50% 30%,#A04C45,#422033 55%,#080B18)}
+.game-badge{position:absolute;top:14px;left:14px;z-index:2;background:var(--cyan);color:#06111D;padding:5px 10px;font:800 .62rem Orbitron;letter-spacing:1px}
+.game-badge.hot{background:var(--pink);color:white}
+.game-body{padding:22px}
+.game-meta{display:flex;justify-content:space-between;color:#9CA9C8;font-size:.72rem;margin-bottom:10px}
+.game-title{font-weight:900;font-size:1.2rem;margin-bottom:8px}
+.game-desc{font-size:.82rem;color:var(--muted);line-height:1.75;min-height:48px}
+.game-tags{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
+.game-tags span{border:1px solid var(--line);color:#B8C4E2;padding:4px 8px;font-size:.66rem}
+.game-link{color:var(--cyan);font-weight:800;font-size:.8rem}
+.game-link i{transition:transform .2s}.game-link:hover i{transform:translateX(5px)}
+
+/* Tournament */
+.tournament{
+  position:relative;overflow:hidden;background:
+  radial-gradient(circle at 80% 20%,rgba(247,37,133,.18),transparent 28%),
+  linear-gradient(120deg,#171538,#101A38 58%,#11112A);
+  border:1px solid rgba(139,92,246,.35)
+}
+.tournament::after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(0,229,255,.22);border-radius:50%;right:-100px;top:-120px;box-shadow:0 0 0 30px rgba(0,229,255,.025),0 0 0 60px rgba(0,229,255,.02)}
+.tournament-art{min-height:350px;display:grid;place-items:center;position:relative;z-index:1}
+.trophy-orbit{width:240px;height:240px;border:1px solid rgba(0,229,255,.5);border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 55px rgba(139,92,246,.2);animation:floatY 5s infinite}
+.trophy-orbit::before{content:"";position:absolute;inset:-18px;border:1px dashed rgba(247,37,133,.55);border-radius:50%;animation:spin 20s linear infinite}
+.trophy-orbit i{font-size:7rem;color:#F7D77A;text-shadow:0 0 32px rgba(247,215,122,.65)}
+.countdown{display:flex;gap:12px;margin:26px 0}
+.time-unit{min-width:68px;padding:12px 10px;text-align:center;background:rgba(5,10,25,.6);border:1px solid rgba(0,229,255,.25)}
+.time-unit strong{display:block;font:800 1.45rem Orbitron;color:var(--cyan)}
+.time-unit small{font-size:.65rem;color:#9DAAC8}
+
+/* Feature panels */
+.feature-panel{height:100%;padding:28px;border:1px solid var(--line);background:rgba(18,26,50,.65);transition:.3s}
+.feature-panel:hover{border-color:var(--purple);transform:translateY(-7px);box-shadow:var(--glow-purple)}
+.feature-icon{width:55px;height:55px;display:grid;place-items:center;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.4);color:var(--cyan);font-size:1.4rem;margin-bottom:22px;box-shadow:inset 0 0 20px rgba(139,92,246,.1)}
+.feature-panel h3{font-size:1.05rem;font-weight:900}
+.feature-panel p{font-size:.82rem;color:var(--muted);line-height:1.8;margin:0}
+
+/* Leaderboard */
+.leaderboard{background:rgba(18,26,50,.78);border:1px solid var(--line)}
+.leader-row{display:grid;grid-template-columns:55px 1fr 100px 90px;align-items:center;gap:14px;padding:17px 20px;border-bottom:1px solid var(--line);transition:.25s}
+.leader-row:last-child{border-bottom:0}
+.leader-row:hover{background:rgba(0,229,255,.055)}
+.rank{font:800 1.1rem Orbitron;color:#7F8CAC}
+.rank.gold{color:#F7D77A}.rank.silver{color:#C8D1E2}.rank.bronze{color:#D99572}
+.player{display:flex;align-items:center;gap:12px;font-weight:800;font-size:.86rem}
+.avatar{width:38px;height:38px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),#263A70);color:white;border-radius:50%}
+.player small{display:block;color:var(--muted);font-size:.65rem;font-weight:500}
+.points{font:700 .82rem Orbitron;color:var(--cyan);text-align:right}
+.rank-tag{font-size:.68rem;color:#A9B7D5;text-align:right}
+
+/* Gallery */
+.gallery-tile{height:220px;position:relative;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.gallery-tile::before{content:"";position:absolute;inset:0;background:var(--tile);transition:transform .6s}
+.gallery-tile:hover::before{transform:scale(1.12)}
+.gallery-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(4,8,20,.9))}
+.gallery-tile .gallery-label{position:absolute;z-index:2;bottom:18px;left:20px;font-weight:900}
+.gallery-tile .gallery-label small{display:block;color:var(--cyan);font:700 .62rem Orbitron;letter-spacing:2px}
+
+/* CTA and footer */
+.join-cta{position:relative;overflow:hidden;text-align:center;padding:85px 25px;border:1px solid rgba(0,229,255,.35);
+background:radial-gradient(ellipse at center,rgba(139,92,246,.22),transparent 55%),linear-gradient(135deg,#11162F,#0B1021)}
+.join-cta::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 45px,rgba(0,229,255,.035) 46px 47px)}
+.join-cta>*{position:relative;z-index:1}
+.footer{background:#050711;border-top:1px solid var(--line);padding:65px 0 25px}
+.footer p,.footer a{color:#8997B8;font-size:.8rem;line-height:1.9}
+.footer a:hover{color:var(--cyan)}
+.footer-title{font-weight:900;margin-bottom:18px}
+.social-link{width:38px;height:38px;display:inline-grid;place-items:center;border:1px solid var(--line);color:var(--cyan);margin-right:7px;transition:.25s}
+.social-link:hover{background:var(--cyan);color:#06111D;transform:translateY(-4px)}
+.back-top{position:fixed;right:22px;bottom:22px;z-index:50;width:45px;height:45px;border:1px solid var(--cyan);background:rgba(8,11,24,.9);color:var(--cyan);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.3s}
+.back-top.show{opacity:1;visibility:visible}
+.back-top:hover{background:var(--cyan);color:#06111D}
+
+/* Modal */
+.modal-content{background:#101831;color:var(--text);border:1px solid rgba(0,229,255,.3);box-shadow:0 0 50px rgba(0,0,0,.5)}
+.modal-header{border-bottom:1px solid var(--line)}
+.modal-footer{border-top:1px solid var(--line)}
+.form-control,.form-select{background:#090F21;border:1px solid #344263;color:#fff;border-radius:3px;padding:12px}
+.form-control:focus,.form-select:focus{background:#090F21;color:#fff;border-color:var(--cyan);box-shadow:0 0 0 .2rem rgba(0,229,255,.12)}
+.form-control::placeholder{color:#7886A6}
+.form-label{font-size:.8rem;color:#B9C6E2}
+.form-check-input{background-color:#0A1022;border-color:#536284}
+.form-check-input:checked{background-color:var(--purple);border-color:var(--purple)}
+.btn-close{filter:invert(1)}
+.toast-container{z-index:2000}
+.toast{background:#101831;color:white;border:1px solid rgba(0,229,255,.4)}
+.toast-header{background:#172342;color:white;border-bottom:1px solid var(--line)}
+.filter-btn{border:1px solid var(--line);background:transparent;color:#AAB7D5;padding:8px 16px;font-size:.76rem;font-weight:800;transition:.25s}
+.filter-btn.active,.filter-btn:hover{background:var(--cyan);border-color:var(--cyan);color:#06111D}
+.reveal-up{animation:floatY 5s ease-in-out infinite}
+@media(max-width:991px){
+  .hero,.hero .carousel,.hero .carousel-inner,.hero .carousel-item{min-height:850px;height:auto}
+  .hero-visual{min-height:370px}.hero-content{padding:90px 0 25px}
+  .hero-title{font-size:clamp(3rem,10vw,5rem)}
+  .nav-actions{padding:10px 0 15px}
+}
+@media(max-width:767px){
+  .section-space{padding:75px 0}
+  .hero,.hero .carousel,.hero .carousel-inner,.hero .carousel-item{min-height:900px}
+  .hero-visual{min-height:330px}.portal{width:280px}
+  .stat-one{right:0}.stat-two{left:0}
+  .stat-box{border-right:0;border-bottom:1px solid var(--line);padding:20px 8px}
+  .leader-row{grid-template-columns:35px 1fr 75px;gap:8px;padding:14px 10px}
+  .rank-tag{display:none}
+  .countdown{gap:6px}.time-unit{min-width:58px}
+  .game-art{height:190px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="scanlines"></div>
+
+<!-- Top status bar -->
+<div class="top-strip d-flex align-items-center">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div><span class="live-dot"></span>SERVER STATUS：ALL SYSTEMS ONLINE</div>
+    <div class="d-none d-sm-block orbitron">NEXUS NETWORK <span class="text-cyan">/ 2026</span></div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg main-nav sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#home"><span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>NEXUS<span class="text-cyan">ARENA</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="切換導覽列"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav ms-auto me-lg-3">
+        <li class="nav-item"><a class="nav-link active" href="#home">首頁</a></li>
+        <li class="nav-item"><a class="nav-link" href="#games">遊戲探索</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tournament">賽事活動</a></li>
+        <li class="nav-item"><a class="nav-link" href="#ranking">玩家排行</a></li>
+        <li class="nav-item"><a class="nav-link" href="#community">玩家社群</a></li>
+      </ul>
+      <div class="nav-actions d-flex gap-2">
+        <button class="btn btn-outline-neon btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="bi bi-person-circle me-1"></i>登入</button>
+        <button class="btn btn-neon btn-sm" data-bs-toggle="modal" data-bs-target="#registerModal"><i class="bi bi-controller me-1"></i>加入玩家</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero carousel -->
+<header class="hero" id="home">
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6500">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-label="第一張"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="第二張"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="第三張"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="container hero-content">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <div class="hero-eyebrow animate__animated animate__fadeInDown"><i class="bi bi-broadcast-pin"></i> THE NEXT LEVEL STARTS HERE</div>
+              <h1 class="hero-title animate__animated animate__fadeInUp">進入你的<br><span class="gradient">遊戲宇宙</span></h1>
+              <p class="hero-copy animate__animated animate__fadeInUp animate__delay-1s">探索未知世界、組建最強戰隊、挑戰極限賽事。這裡不只是遊戲平台，而是屬於每一位玩家的全新冒險起點。</p>
+              <div class="d-flex flex-wrap gap-3 mt-4 animate__animated animate__fadeInUp animate__delay-1s">
+                <a href="#games" class="btn btn-neon">探索遊戲 <i class="bi bi-arrow-right ms-2"></i></a>
+                <a href="#tournament" class="btn btn-outline-neon">查看賽事 <i class="bi bi-trophy ms-2"></i></a>
+              </div>
+              <div class="d-flex gap-4 mt-5 text-secondary small">
+                <span><i class="bi bi-shield-check text-cyan me-2"></i>安全玩家社群</span>
+                <span><i class="bi bi-lightning text-purple me-2"></i>即時競技體驗</span>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="hero-visual">
+                <div class="portal">
+                  <div class="portal-core"><i class="bi bi-controller"></i></div>
+                  <div class="portal-label">PORTAL 001 / ONLINE</div>
+                </div>
+                <div class="hero-stat stat-one"><strong>24/7</strong><small>ALWAYS ONLINE</small></div>
+                <div class="hero-stat stat-two"><strong>LEVEL UP</strong><small>YOUR NEXT QUEST</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="container hero-content">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <div class="hero-eyebrow animate__animated animate__fadeInDown"><i class="bi bi-trophy"></i> COMPETE WITH THE BEST</div>
+              <h2 class="hero-title animate__animated animate__fadeInUp">點燃戰意<br><span class="gradient">冠軍由你定義</span></h2>
+              <p class="hero-copy">參加每週挑戰、登上排行榜，與世界各地的玩家一決高下。每一場對戰，都是突破自己的新機會。</p>
+              <div class="d-flex flex-wrap gap-3 mt-4"><a href="#tournament" class="btn btn-neon">立即挑戰 <i class="bi bi-arrow-up-right ms-2"></i></a><a href="#ranking" class="btn btn-outline-neon">查看排行榜</a></div>
+            </div>
+            <div class="col-lg-6"><div class="hero-visual"><div class="portal"><div class="portal-core"><i class="bi bi-trophy-fill"></i></div><div class="portal-label">CHAMPION MODE / ON</div></div><div class="hero-stat stat-one"><strong>TOP 01</strong><small>YOUR DESTINY</small></div><div class="hero-stat stat-two"><strong>ARE YOU READY?</strong><small>JOIN THE BATTLE</small></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="container hero-content">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <div class="hero-eyebrow animate__animated animate__fadeInDown"><i class="bi bi-people"></i> FIND YOUR SQUAD</div>
+              <h2 class="hero-title animate__animated animate__fadeInUp">找到隊友<br><span class="gradient">一起創造傳說</span></h2>
+              <p class="hero-copy">加入玩家社群，分享攻略、交流戰術、尋找最佳隊友。你的下一段精彩旅程，從認識新夥伴開始。</p>
+              <div class="d-flex flex-wrap gap-3 mt-4"><a href="#community" class="btn btn-neon">加入社群 <i class="bi bi-people-fill ms-2"></i></a><a href="#games" class="btn btn-outline-neon">發現新遊戲</a></div>
+            </div>
+            <div class="col-lg-6"><div class="hero-visual"><div class="portal"><div class="portal-core"><i class="bi bi-people-fill"></i></div><div class="portal-label">SQUAD UP / CONNECTED</div></div><div class="hero-stat stat-one"><strong>TEAM UP</strong><small>PLAY TOGETHER</small></div><div class="hero-stat stat-two"><strong>ONE COMMUNITY</strong><small>INFINITE STORIES</small></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">上一張</span></button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">下一張</span></button>
+  </div>
+</header>
+
+<div class="ticker"><div class="ticker-track" aria-hidden="true">
+  <span><b>✦</b> NEW WORLDS</span><span><b>✦</b> EPIC TOURNAMENTS</span><span><b>✦</b> PLAYER COMMUNITY</span><span><b>✦</b> LEVEL UP YOUR GAME</span><span><b>✦</b> NEXT GENERATION GAMING</span>
+  <span><b>✦</b> NEW WORLDS</span><span><b>✦</b> EPIC TOURNAMENTS</span><span><b>✦</b> PLAYER COMMUNITY</span><span><b>✦</b> LEVEL UP YOUR GAME</span><span><b>✦</b> NEXT GENERATION GAMING</span>
+</div></div>
+
+<!-- Platform stats -->
+<section class="stats-band">
+  <div class="container"><div class="row g-0">
+    <div class="col-6 col-lg-3 stat-box"><div class="stat-number counter" data-target="128" data-suffix="K+">0</div><div class="stat-label">活躍玩家 COMMUNITY</div></div>
+    <div class="col-6 col-lg-3 stat-box"><div class="stat-number counter" data-target="86" data-suffix="+">0</div><div class="stat-label">精選遊戲 GAMES</div></div>
+    <div class="col-6 col-lg-3 stat-box"><div class="stat-number counter" data-target="240" data-suffix="+">0</div><div class="stat-label">每月賽事 EVENTS</div></div>
+    <div class="col-6 col-lg-3 stat-box"><div class="stat-number counter" data-target="99" data-suffix="%">0</div><div class="stat-label">平台穩定度 UPTIME</div></div>
+  </div></div>
+</section>
+
+<!-- Games -->
+<section class="section-space" id="games">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-kicker mb-3">DISCOVER YOUR NEXT WORLD</div>
+      <h2 class="section-title">探索<span>熱門遊戲</span></h2>
+      <p class="section-desc mx-auto mt-3">從熱血競技到沉浸式冒險，找到最適合你的遊戲世界。</p>
+    </div>
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" data-aos="fade-up">
+      <button class="filter-btn active" data-filter="all">全部遊戲</button>
+      <button class="filter-btn" data-filter="action">動作冒險</button>
+      <button class="filter-btn" data-filter="rpg">角色扮演</button>
+      <button class="filter-btn" data-filter="sport">競速競技</button>
+      <button class="filter-btn" data-filter="strategy">策略生存</button>
+    </div>
+    <div class="row g-4" id="gameGrid">
+      <div class="col-md-6 col-lg-4 game-item" data-category="action" data-aos="fade-up">
+        <article class="game-card"><div class="game-art art-cyber"><span class="game-badge hot">HOT RELEASE</span><i class="bi bi-crosshair"></i></div><div class="game-body"><div class="game-meta"><span><i class="bi bi-controller me-1"></i>動作射擊</span><span><i class="bi bi-star-fill text-warning me-1"></i>9.8</span></div><h3 class="game-title">CYBER STRIKE</h3><p class="game-desc">進入霓虹未來都市，組隊完成高難度任務，體驗高速戰鬥與戰術射擊。</p><div class="game-tags"><span>FPS</span><span>多人連線</span><span>科幻</span></div><a class="game-link" href="#tournament">探索遊戲 <i class="bi bi-arrow-right ms-1"></i></a></div></article>
+      </div>
+      <div class="col-md-6 col-lg-4 game-item" data-category="rpg" data-aos="fade-up" data-aos-delay="100">
+        <article class="game-card"><div class="game-art art-fantasy"><span class="game-badge">EDITOR'S PICK</span><i class="bi bi-magic"></i></div><div class="game-body"><div class="game-meta"><span><i class="bi bi-controller me-1"></i>奇幻角色扮演</span><span><i class="bi bi-star-fill text-warning me-1"></i>9.6</span></div><h3 class="game-title">LEGEND OF AETHER</h3><p class="game-desc">踏入魔法與龍族交織的世界，收集傳說裝備，展開屬於你的英雄旅程。</p><div class="game-tags"><span>RPG</span><span>開放世界</span><span>冒險</span></div><a class="game-link" href="#tournament">探索遊戲 <i class="bi bi-arrow-right ms-1"></i></a></div></article>
+      </div>
+      <div class="col-md-6 col-lg-4 game-item" data-category="sport" data-aos="fade-up" data-aos-delay="200">
+        <article class="game-card"><div class="game-art art-racing"><span class="game-badge hot">TRENDING</span><i class="bi bi-speedometer2"></i></div><div class="game-body"><div class="game-meta"><span><i class="bi bi-controller me-1"></i>極速競速</span><span><i class="bi bi-star-fill text-warning me-1"></i>9.5</span></div><h3 class="game-title">NEON RUSH X</h3><p class="game-desc">駕駛未來超跑穿越霓虹賽道，挑戰極限速度，刷新你的最佳紀錄。</p><div class="game-tags"><span>RACING</span><span>競速</span><span>多人對戰</span></div><a class="game-link" href="#tournament">探索遊戲 <i class="bi bi-arrow-right ms-1"></i></a></div></article>
+      </div>
+      <div class="col-md-6 col-lg-4 game-item" data-category="action" data-aos="fade-up">
+        <article class="game-card"><div class="game-art art-space"><span class="game-badge">NEW SEASON</span><i class="bi bi-rocket-takeoff"></i></div><div class="game-body"><div class="game-meta"><span><i class="bi bi-controller me-1"></i>太空探索</span><span><i class="bi bi-star-fill text-warning me-1"></i>9.4</span></div><h3 class="game-title">STAR FRONTIER</h3><p class="game-desc">駕駛星際艦艇探索未知星系，建立基地，與好友共同揭開宇宙秘密。</p><div class="game-tags"><span>探索</span><span>太空</span><span>合作</span></div><a class="game-link" href="#tournament">探索遊戲 <i class="bi bi-arrow-right ms-1"></i></a></div></article>
+      </div>
+      <div class="col-md-6 col-lg-4 game-item" data-category="strategy" data-aos="fade-up" data-aos-delay="100">
+        <article class="game-card"><div class="game-art art-survival"><span class="game-badge">SURVIVAL</span><i class="bi bi-tree"></i></div><div class="game-body"><div class="game-meta"><span><i class="bi bi-controller me-1"></i>生存策略</span><span><i class="bi bi-star-fill text-warning me-1"></i>9.3</span></div><h3 class="game-title">WILD ZONE</h3><p class="game-desc">在未知荒野收集資源、打造裝備，與隊友合作生存到最後一刻。</p><div class="game-tags"><span>生存</span><span>策略</span><span>合作</span></div><a class="game-link" href="#tournament">探索遊戲 <i class="bi bi-arrow-right ms-1"></i></a></div></article>
+      </div>
+      <div class="col-md-6 col-lg-4 game-item" data-category="action" data-aos="fade-up" data-aos-delay="200">
+        <article class="game-card"><div class="game-art art-fps"><span class="game-badge hot">POPULAR</span><i class="bi bi-shield-shaded"></i></div><div class="game-body"><div class="game-meta"><span><i class="bi bi-controller me-1"></i>戰術競技</span><span><i class="bi bi-star-fill text-warning me-1"></i>9.7</span></div><h3 class="game-title">SHADOW PROTOCOL</h3><p class="game-desc">精準部署、團隊協作與即時決策，展開高強度的戰術對決。</p><div class="game-tags"><span>TACTICAL</span><span>團隊</span><span>競技</span></div><a class="game-link" href="#tournament">探索遊戲 <i class="bi bi-arrow-right ms-1"></i></a></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<!-- Tournament -->
+<section class="section-space" id="tournament">
+  <div class="container">
+    <div class="tournament p-4 p-lg-5" data-aos="zoom-in">
+      <div class="row align-items-center position-relative">
+        <div class="col-lg-7 py-4 ps-lg-4 position-relative" style="z-index:2">
+          <div class="section-kicker mb-3">NEXT CHALLENGE / REGISTRATION OPEN</div>
+          <h2 class="section-title">NEXUS <span>冠軍盃</span></h2>
+          <p class="section-desc mt-3">集結最強玩家，挑戰年度競技舞台。組成你的隊伍，讓全場見證你的實力。</p>
+          <div class="d-flex align-items-center gap-2 mt-4"><span class="badge text-bg-danger">即將開賽</span><span class="small text-secondary">活動示範倒數，日期可自行修改</span></div>
+          <div class="countdown" id="countdown">
+            <div class="time-unit"><strong id="days">00</strong><small>天 DAYS</small></div>
+            <div class="time-unit"><strong id="hours">00</strong><small>時 HOURS</small></div>
+            <div class="time-unit"><strong id="minutes">00</strong><small>分 MINS</small></div>
+            <div class="time-unit"><strong id="seconds">00</strong><small>秒 SECS</small></div>
+          </div>
+          <button class="btn btn-neon" data-bs-toggle="modal" data-bs-target="#registerModal">報名參加 <i class="bi bi-arrow-right ms-2"></i></button>
+        </div>
+        <div class="col-lg-5"><div class="tournament-art"><div class="trophy-orbit"><i class="bi bi-trophy-fill"></i></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section-space pt-0">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up"><div class="section-kicker mb-3">WHY NEXUS ARENA</div><h2 class="section-title">不只是遊戲<span>更是你的舞台</span></h2><p class="section-desc mx-auto mt-3">整合遊戲探索、競技活動與玩家交流，打造完整的遊戲體驗。</p></div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" data-aos="fade-up"><div class="feature-panel"><div class="feature-icon"><i class="bi bi-lightning-charge-fill"></i></div><h3>即時競技體驗</h3><p>參與多元挑戰與活動，持續提升技巧，突破個人最佳紀錄。</p></div></div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100"><div class="feature-panel"><div class="feature-icon"><i class="bi bi-people-fill"></i></div><h3>玩家交流社群</h3><p>分享遊戲心得、交流攻略，尋找志同道合的玩家夥伴。</p></div></div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200"><div class="feature-panel"><div class="feature-icon"><i class="bi bi-controller"></i></div><h3>多元遊戲世界</h3><p>精選不同類型遊戲，從動作冒險到策略競技一次探索。</p></div></div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300"><div class="feature-panel"><div class="feature-icon"><i class="bi bi-shield-check"></i></div><h3>安全遊戲環境</h3><p>重視玩家互動品質，建立友善、公平且值得信賴的社群。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Leaderboard -->
+<section class="section-space" id="ranking" style="background:rgba(12,18,38,.55);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="container">
+    <div class="row align-items-end mb-5">
+      <div class="col-lg-7" data-aos="fade-right"><div class="section-kicker mb-3">GLOBAL PLAYER RANKING</div><h2 class="section-title">頂尖玩家<span>排行榜</span></h2><p class="section-desc mt-3 mb-0">每一次挑戰都能累積榮耀，下一位傳奇玩家可能就是你。</p></div>
+      <div class="col-lg-5 text-lg-end mt-4 mt-lg-0" data-aos="fade-left"><span class="badge border border-info text-cyan p-2"><span class="live-dot"></span>RANKING UPDATED LIVE</span></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-8" data-aos="fade-up">
+        <div class="leaderboard">
+          <div class="leader-row" style="background:rgba(247,215,122,.06)"><div class="rank gold">01</div><div class="player"><div class="avatar"><i class="bi bi-lightning-fill"></i></div><div>Nova_Knight<small>CYBER STRIKE · MASTER</small></div></div><div class="points">98,620 XP</div><div class="rank-tag">LEGEND</div></div>
+          <div class="leader-row"><div class="rank silver">02</div><div class="player"><div class="avatar"><i class="bi bi-stars"></i></div><div>PixelHunter<small>STAR FRONTIER · ELITE</small></div></div><div class="points">94,280 XP</div><div class="rank-tag">ELITE</div></div>
+          <div class="leader-row"><div class="rank bronze">03</div><div class="player"><div class="avatar"><i class="bi bi-fire"></i></div><div>ZeroGravity<small>NEON RUSH X · PRO</small></div></div><div class="points">91,750 XP</div><div class="rank-tag">ELITE</div></div>
+          <div class="leader-row"><div class="rank">04</div><div class="player"><div class="avatar"><i class="bi bi-hexagon-fill"></i></div><div>ShadowFox<small>SHADOW PROTOCOL · PRO</small></div></div><div class="points">88,430 XP</div><div class="rank-tag">PRO</div></div>
+          <div class="leader-row"><div class="rank">05</div><div class="player"><div class="avatar"><i class="bi bi-moon-stars-fill"></i></div><div>MoonWalker<small>LEGEND OF AETHER · PRO</small></div></div><div class="points">85,190 XP</div><div class="rank-tag">PRO</div></div>
+        </div>
+      </div>
+      <div class="col-lg-4" data-aos="fade-left">
+        <div class="feature-panel h-100 d-flex flex-column justify-content-center">
+          <div class="section-kicker mb-3">YOUR NEXT MISSION</div><h3 class="display-6 fw-black">挑戰自我<br><span class="text-cyan">刷新紀錄</span></h3>
+          <p class="mt-3">加入 NEXUS ARENA，累積你的遊戲成就，向頂尖玩家發起挑戰。</p>
+          <button class="btn btn-outline-neon align-self-start mt-3" data-bs-toggle="modal" data-bs-target="#registerModal">建立玩家帳號 <i class="bi bi-arrow-up-right ms-1"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Community gallery -->
+<section class="section-space" id="community">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up"><div class="section-kicker mb-3">JOIN THE MOVEMENT</div><h2 class="section-title">玩家社群<span>精彩瞬間</span></h2><p class="section-desc mx-auto mt-3">每一場勝利、每一次合作，都成為玩家共同的精彩回憶。</p></div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4" data-aos="zoom-in"><div class="gallery-tile" style="--tile:radial-gradient(circle at 30% 30%,#6C43B8,#161B3B 55%,#080B18)"><div class="gallery-label"><small>01 / TEAMWORK</small>組隊出擊・並肩作戰</div></div></div>
+      <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100"><div class="gallery-tile" style="--tile:radial-gradient(circle at 70% 20%,#087D9C,#172344 55%,#080B18)"><div class="gallery-label"><small>02 / COMPETITION</small>熱血賽事・極限挑戰</div></div></div>
+      <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200"><div class="gallery-tile" style="--tile:radial-gradient(circle at 50% 25%,#A13C76,#301A42 55%,#080B18)"><div class="gallery-label"><small>03 / COMMUNITY</small>玩家交流・分享攻略</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-space pt-0">
+  <div class="container">
+    <div class="join-cta" data-aos="zoom-in">
+      <div class="section-kicker mb-3">YOUR ADVENTURE STARTS NOW</div>
+      <h2 class="section-title mb-3">準備好進入<span>下一個世界</span>了嗎？</h2>
+      <p class="section-desc mx-auto mb-4">建立你的玩家身份，開啟專屬冒險旅程。</p>
+      <button class="btn btn-neon btn-lg" data-bs-toggle="modal" data-bs-target="#registerModal">立即加入 NEXUS <i class="bi bi-arrow-right ms-2"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <a class="navbar-brand d-inline-flex align-items-center mb-3" href="#home"><span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>NEXUS<span class="text-cyan">ARENA</span></a>
+        <p class="pe-lg-5">連結玩家、探索遊戲、挑戰極限。NEXUS ARENA 是一個以遊戲探索與玩家交流為核心的概念平台。</p>
+        <a class="social-link" href="#community" aria-label="Discord"><i class="bi bi-discord"></i></a><a class="social-link" href="#community" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a class="social-link" href="#community" aria-label="Youtube"><i class="bi bi-youtube"></i></a><a class="social-link" href="#community" aria-label="Twitch"><i class="bi bi-twitch"></i></a>
+      </div>
+      <div class="col-6 col-lg-2"><h3 class="footer-title">探索平台</h3><p><a href="#games">熱門遊戲</a></p><p><a href="#tournament">賽事活動</a></p><p><a href="#ranking">玩家排行</a></p></div>
+      <div class="col-6 col-lg-2"><h3 class="footer-title">玩家專區</h3><p><a href="#community">玩家社群</a></p><p><a href="#" data-bs-toggle="modal" data-bs-target="#loginModal">會員登入</a></p><p><a href="#" data-bs-toggle="modal" data-bs-target="#registerModal">建立帳號</a></p></div>
+      <div class="col-lg-3"><h3 class="footer-title">系統狀態</h3><p><span class="live-dot"></span>所有服務正常運作</p><p class="orbitron">NEXUS CORE v2.6.0</p><p>Designed for the next generation.</p></div>
+    </div>
+    <div class="neon-line my-4"></div>
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-2"><small class="text-secondary">© 2026 NEXUS ARENA. ALL RIGHTS RESERVED.</small><small class="text-secondary">本網站為前端展示範例，遊戲及玩家資料為示範內容。</small></div>
+  </div>
+</footer>
+
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title orbitron" id="loginModalLabel"><i class="bi bi-person-circle text-cyan me-2"></i>PLAYER LOGIN</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button></div>
+    <form id="loginForm"><div class="modal-body p-4">
+      <p class="text-secondary small mb-4">登入你的玩家帳號，繼續探索遊戲宇宙。</p>
+      <label class="form-label" for="loginAccount">玩家帳號 / Email</label><input class="form-control mb-3" id="loginAccount" type="text" placeholder="輸入玩家帳號" required>
+      <label class="form-label" for="loginPassword">密碼</label><input class="form-control" id="loginPassword" type="password" placeholder="輸入密碼" required>
+    </div><div class="modal-footer"><button type="button" class="btn btn-outline-neon" data-bs-dismiss="modal">取消</button><button class="btn btn-neon" type="submit">登入系統 <i class="bi bi-box-arrow-in-right ms-1"></i></button></div></form>
+  </div></div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title orbitron" id="registerModalLabel"><i class="bi bi-controller text-cyan me-2"></i>CREATE PLAYER ID</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button></div>
+    <form id="registerForm"><div class="modal-body p-4">
+      <p class="text-secondary small mb-4">建立你的專屬身份，加入 NEXUS 玩家社群。</p>
+      <label class="form-label" for="registerName">玩家暱稱</label><input class="form-control mb-3" id="registerName" type="text" placeholder="輸入玩家暱稱" required maxlength="20">
+      <label class="form-label" for="registerEmail">電子郵件</label><input class="form-control mb-3" id="registerEmail" type="email" placeholder="name@example.com" required>
+      <label class="form-label" for="registerPassword">設定密碼</label><input class="form-control mb-3" id="registerPassword" type="password" placeholder="至少 6 個字元" minlength="6" required>
+      <div class="form-check"><input class="form-check-input" id="registerAgree" type="checkbox" required><label class="form-check-label small text-secondary" for="registerAgree">我已閱讀並同意玩家社群使用規範。</label></div>
+    </div><div class="modal-footer"><button type="button" class="btn btn-outline-neon" data-bs-dismiss="modal">稍後再說</button><button class="btn btn-neon" type="submit">建立玩家帳號 <i class="bi bi-arrow-right ms-1"></i></button></div></form>
+  </div></div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <div id="siteToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header"><i class="bi bi-lightning-charge-fill text-cyan me-2"></i><strong class="me-auto">NEXUS SYSTEM</strong><small>NOW</small><button type="button" class="btn-close ms-2" data-bs-dismiss="toast" aria-label="關閉"></button></div>
+    <div class="toast-body" id="toastMessage">系統訊息</div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="回到頂端"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+/* AOS scroll reveal */
+AOS.init({duration:850,once:true,offset:80,easing:"ease-out-cubic"});
+
+/* Particle canvas background */
+(function(){
+  const canvas=document.getElementById("particles");
+  const ctx=canvas.getContext("2d");
+  let w,h,particles=[];
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    w=window.innerWidth;h=window.innerHeight;
+    canvas.width=w*dpr;canvas.height=h*dpr;
+    canvas.style.width=w+"px";canvas.style.height=h+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count=reduced?0:Math.min(85,Math.floor(w/16));
+    particles=Array.from({length:count},()=>({
+      x:Math.random()*w,y:Math.random()*h,
+      r:Math.random()*1.8+.4,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,
+      a:Math.random()*.55+.15, hue:Math.random()>.5?185:260
+    }));
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    particles.forEach((p,i)=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`hsla(${p.hue},100%,70%,${p.a})`;ctx.fill();
+      for(let j=i+1;j<particles.length;j++){
+        const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);
+        if(dist<115){
+          ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle=`rgba(100,190,255,${.12*(1-dist/115)})`;ctx.lineWidth=.6;ctx.stroke();
+        }
+      }
+    });
+    if(!reduced)requestAnimationFrame(draw);
+  }
+  window.addEventListener("resize",resize);resize();draw();
+})();
+
+/* Cursor glow */
+const cursorGlow=document.getElementById("cursorGlow");
+window.addEventListener("pointermove",e=>{
+  cursorGlow.style.left=e.clientX+"px";cursorGlow.style.top=e.clientY+"px";
+},{passive:true});
+
+/* Navbar and back-to-top */
+const mainNav=document.getElementById("mainNav");
+const backTop=document.getElementById("backTop");
+window.addEventListener("scroll",()=>{
+  mainNav.classList.toggle("scrolled",window.scrollY>30);
+  backTop.classList.toggle("show",window.scrollY>500);
+},{passive:true});
+backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+/* Animated counters */
+const counters=document.querySelectorAll(".counter");
+const counterObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+    const el=entry.target,target=Number(el.dataset.target),suffix=el.dataset.suffix||"";
+    const start=performance.now(),duration=1700;
+    function update(now){
+      const progress=Math.min((now-start)/duration,1);
+      const eased=1-Math.pow(1-progress,4);
+      el.textContent=Math.floor(target*eased).toLocaleString()+suffix;
+      if(progress<1)requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);counterObserver.unobserve(el);
+  });
+},{threshold:.45});
+counters.forEach(el=>counterObserver.observe(el));
+
+/* Game category filter */
+document.querySelectorAll(".filter-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const filter=btn.dataset.filter;
+    document.querySelectorAll(".game-item").forEach((item,index)=>{
+      const show=filter==="all"||item.dataset.category===filter;
+      item.style.display=show?"":"none";
+      if(show){
+        item.animate([{opacity:0,transform:"translateY(18px)"},{opacity:1,transform:"translateY(0)"}],{duration:450,delay:index*45,easing:"ease-out"});
+      }
+    });
+  });
+});
+
+/* Tournament countdown: demo target date, edit this date for your event */
+const eventDate=new Date("2027-02-02T20:00:00+08:00").getTime();
+function updateCountdown(){
+  let diff=Math.max(0,eventDate-Date.now());
+  const d=Math.floor(diff/86400000);diff%=86400000;
+  const h=Math.floor(diff/3600000);diff%=3600000;
+  const m=Math.floor(diff/60000);const s=Math.floor((diff%60000)/1000);
+  document.getElementById("days").textContent=String(d).padStart(2,"0");
+  document.getElementById("hours").textContent=String(h).padStart(2,"0");
+  document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+  document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+}
+updateCountdown();setInterval(updateCountdown,1000);
+
+/* Demo forms: front-end only, no real account/database connection */
+const toastEl=document.getElementById("siteToast");
+const siteToast=bootstrap.Toast.getOrCreateInstance(toastEl,{delay:3500});
+function showToast(message){document.getElementById("toastMessage").textContent=message;siteToast.show();}
+document.getElementById("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();showToast("登入介面展示完成；目前尚未連接會員資料庫。");
+  bootstrap.Modal.getInstance(document.getElementById("loginModal")).hide();e.target.reset();
+});
+document.getElementById("registerForm").addEventListener("submit",e=>{
+  e.preventDefault();showToast("玩家註冊展示完成；目前尚未連接後端資料庫。");
+  bootstrap.Modal.getInstance(document.getElementById("registerModal")).hide();e.target.reset();
+});
+
+/* Close mobile menu after selecting a section */
+document.querySelectorAll("#navbarMenu .nav-link").forEach(link=>{
+  link.addEventListener("click",()=>{
+    const menu=document.getElementById("navbarMenu");
+    if(menu.classList.contains("show"))bootstrap.Collapse.getOrCreateInstance(menu).hide();
+  });
+});
+</script>
+</body>
+</html>
